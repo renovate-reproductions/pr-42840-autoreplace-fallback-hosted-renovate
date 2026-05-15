@@ -9,9 +9,9 @@
 # no match and Renovate logged "Digest is not updated" / "update failure".
 
 - uri: https://github.com/OCA/queue.git
-  branch: "18.0"
-  checkout: 035164874c17ef7890f285827c8a56a7ab52d0f2
+  branch: "19.0"
+  checkout: ebb87ea4e2e0f1838e3b6646a94ac0d6fcb6cf10
 
 - uri: https://github.com/OCA/website.git
-  branch: "18.0"
-  checkout: e62d6e3a2a19eb7dce6b7d633b512075c85b5a61
+  branch: "19.0"
+  checkout: 67b5a5e2663ffe33c2848e12cc115930b205c778
