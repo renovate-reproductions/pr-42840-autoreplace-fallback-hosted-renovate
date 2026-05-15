@@ -10,7 +10,7 @@
       "managerFilePatterns": ["/^git-dependencies\\.yaml$/"],
       "fileFormat": "yaml",
       "matchStrings": [
-        "$[].{ \"packageName\": uri, \"depName\": uri ~> $replace(/.*\\//, \"\"), \"currentValue\": branch, \"currentDigest\": checkout }"
+        "*.{ \"packageName\": uri, \"depName\": uri, \"currentValue\": branch, \"currentDigest\": checkout }"
       ],
       "datasourceTemplate": "git-refs"
     }
