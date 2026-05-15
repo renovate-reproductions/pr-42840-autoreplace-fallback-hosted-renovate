@@ -1,0 +1,17 @@
+# Test fixture for renovate PR #42840 — jsonata + git-refs digest-only update.
+#
+# Real-world case from https://github.com/renovatebot/renovate/discussions/36967.
+# A jsonata custom manager extracts:
+#   currentValue = branch name (e.g. "18.0")
+#   currentDigest = git commit SHA
+# Only the digest changes when the branch advances. Pre-PR-42840 the fallback
+# resolved to currentValue (the branch name) so the digest replacement found
+# no match and Renovate logged "Digest is not updated" / "update failure".
+
+- uri: https://github.com/OCA/queue.git
+  branch: "18.0"
+  checkout: 035164874c17ef7890f285827c8a56a7ab52d0f2
+
+- uri: https://github.com/OCA/website.git
+  branch: "18.0"
+  checkout: e62d6e3a2a19eb7dce6b7d633b512075c85b5a61

@@ -1,0 +1,31 @@
+"""Test fixture for renovate PR #42840 — bazel git_override digest-only update.
+
+Regression case from https://github.com/renovatebot/renovate/discussions/38252.
+The bazel-module manager produces an upgrade with:
+  currentValue = undefined
+  currentDigest = <40-char SHA>
+  currentDigestShort = <7-char SHA>
+  replaceString = undefined
+
+Pre-PR-42840 the auto-replace fallback used `currentValue ?? currentDigest`,
+which resolved to currentDigest correctly for this case after the #38308 fix.
+This PR rewrites the fallback semantically; the bazel path must still work.
+"""
+
+module(
+    name = "angular-cli",
+)
+bazel_dep(name = "bazel_skylib", version = "1.8.1")
+bazel_dep(name = "rules_angular")
+git_override(
+    module_name = "rules_angular",
+    commit = "17eac47ea99057f7473a7d93292e76327c894ed9",
+    remote = "https://github.com/devversion/rules_angular.git",
+)
+
+bazel_dep(name = "devinfra")
+git_override(
+    module_name = "devinfra",
+    commit = "470e655d3c0eba87948bf7c3350622f6eb9551a2",
+    remote = "https://github.com/angular/dev-infra.git",
+)

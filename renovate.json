@@ -1,0 +1,36 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
+  "separateMajorMinor": true,
+  "customManagers": [
+    {
+      "customType": "jsonata",
+      "managerFilePatterns": ["/^git-dependencies\\.yaml$/"],
+      "fileFormat": "yaml",
+      "matchStrings": [
+        "$[].{ \"packageName\": uri, \"depName\": uri ~> $replace(/.*\\//, \"\"), \"currentValue\": branch, \"currentDigest\": checkout }"
+      ],
+      "datasourceTemplate": "git-refs"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchManagers": ["bazel-module"],
+      "groupName": "scenario-B1-bazel-git_override"
+    },
+    {
+      "matchManagers": ["custom.jsonata"],
+      "groupName": "scenario-A4-jsonata-git-refs-digest-only"
+    },
+    {
+      "matchManagers": ["dockerfile"],
+      "groupName": "scenario-C-dockerfile-regression"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "groupName": "scenario-E-github-actions-regression"
+    }
+  ]
+}
