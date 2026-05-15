@@ -15,17 +15,17 @@ This PR rewrites the fallback semantically; the bazel path must still work.
 module(
     name = "angular-cli",
 )
-bazel_dep(name = "bazel_skylib", version = "1.8.1")
+bazel_dep(name = "bazel_skylib", version = "1.9.0")
 bazel_dep(name = "rules_angular")
 git_override(
     module_name = "rules_angular",
-    commit = "17eac47ea99057f7473a7d93292e76327c894ed9",
+    commit = "045f98407a299ffaeeeafa275d8490d4507513f8",
     remote = "https://github.com/devversion/rules_angular.git",
 )
 
 bazel_dep(name = "devinfra")
 git_override(
     module_name = "devinfra",
-    commit = "470e655d3c0eba87948bf7c3350622f6eb9551a2",
+    commit = "eaa9aaa98de612484109350f710fdb02e92c84ae",
     remote = "https://github.com/angular/dev-infra.git",
 )
