@@ -4,4 +4,4 @@
 # normal value+digest update path and should not regress after the fallback
 # logic rewrite.
 
-FROM nginx:1.25.0@sha256:b1f7437a6d0398a47a5d74a1e178ea6fff3ea692c9e41d19c2b3f7ce52cdb371 AS web
+FROM nginx:1.31.0@sha256:2f23d90e8640913ec33eed833e42c9d113fc3712c7cbc1bcc10dc16c22da7d79 AS web
